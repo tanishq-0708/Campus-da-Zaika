@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Review</title>
+    <style>
+        body {
+    font-family: Arial, sans-serif;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #f0f0f0;
+    color: #333;
+}
+.container {
+    background-color: #fff;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+h1, h2 {
+    color: #000;
+}
+.review-form {
+    background-color: #f9f9f9;
+    padding: 20px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    transition: all 0.3s ease;
+}
+.review-form:hover {
+    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+}
+.star-rating {
+    font-size: 24px;
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+}
+.star-rating input {
+    display: none;
+}
+.star-rating label {
+    color: #ddd;
+    cursor: pointer;
+    font-size: 30px;
+    transition: color 0.2s ease;
+}
+.star-rating label:hover,
+.star-rating label:hover ~ label,
+.star-rating input:checked ~ label {
+    color: #000;
+}
+textarea {
+    width: 100%;
+    height: 100px;
+    margin-top: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 10px;
+    resize: vertical;
+}
+button {
+    background-color: #000;
+    color: #fff;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transform: translateY(0);
+}
+button:hover {
+    background-color: #333;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+}
+button:active {
+    transform: translateY(1px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+.reviews {
+    margin-top: 30px;
+}
+.review {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 15px;
+    margin-bottom: 15px;
+    transition: transform 0.2s ease;
+    display: flex;
+    align-items: flex-start;
+}
+.review:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+.review-content {
+    flex-grow: 1;
+}
+.review-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+.review-stars {
+    color: #000;
+}
+.profile-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #ddd;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    margin-right: 15px;
+    flex-shrink: 0;
+}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h3>Review System</h3>
+        <div class="review-form">
+            <h2>Leave a Review</h2>
+            <form id="reviewForm">
+                <div class="star-rating">
+                    <input type="radio" id="star5" name="rating" value="5" /><label for="star5">★</label>
+                    <input type="radio" id="star4" name="rating" value="4" /><label for="star4">★</label>
+                    <input type="radio" id="star3" name="rating" value="3" /><label for="star3">★</label>
+                    <input type="radio" id="star2" name="rating" value="2" /><label for="star2">★</label>
+                    <input type="radio" id="star1" name="rating" value="1" /><label for="star1">★</label>
+                </div>
+                <textarea placeholder="Write your review here..." required></textarea>
+                <button type="submit">Submit Review</button>
+            </form>
+        </div>
+        <div class="reviews">
+            <h2>User Reviews</h2>
+            <div id="reviewsList">
+            </div>
+        </div>
+    </div>
+    <script>
+        document.getElementById('reviewForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const rating = document.querySelector('input[name="rating"]:checked').value;
+            const review = document.querySelector('textarea').value;
+            addReview(rating, review);
+            this.reset();
+        });
+
+        function addReview(rating, text, username = "User") {
+            const reviewsList = document.getElementById('reviewsList');
+            const reviewElement = document.createElement('div');
+            reviewElement.className = 'review';
+            const initial = username.charAt(0).toUpperCase();
+            reviewElement.innerHTML = `
+                <div class="profile-icon">${initial}</div>
+                <div class="review-content">    
+                    <div class="review-header">
+                        <div>
+                            <strong>${username}</strong>
+                            <div class="review-stars">${'★'.repeat(rating)}${'☆'.repeat(5-rating)}</div>
+                        </div>
+                        <div class="review-date">${new Date().toLocaleDateString()}</div>
+                    </div>
+                    <p>${text}</p>
+                </div>
+            `;
+            reviewsList.prepend(reviewElement);
+        }
+
+        // Add some sample reviews
+        addReview(5, "Excellent service and atmosphere!", "John");
+        addReview(4, "Great experience overall, but could improve on wait times.", "Emma");
+        addReview(3, "Average, nothing special but not bad either.", "Alex");
+    </script>
+</body>
+</html>
